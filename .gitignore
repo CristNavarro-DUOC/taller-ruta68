@@ -1,0 +1,14 @@
+# Compilados y dependencias (no se entregan)
+target/
+*.class
+*.jar
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+# Sistema
+.DS_Store
+Thumbs.db
