@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tallerruta68.controller.PrincipalController">
+   <top>
+      <VBox>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="encabezado">
+               <children>
+                  <ImageView fx:id="imgLogo" fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true" />
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="titulo" text="TALLER MECÁNICO RUTA 68" />
+                        <Label styleClass="subtitulo" text="Gestión de órdenes de servicio: mantención, reparación y revisión eléctrica" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Region prefHeight="8.0" styleClass="franja-peligro" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="12.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="16.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label styleClass="etiqueta" text="Buscar:" />
+                  <TextField fx:id="txtBuscar" promptText="Código, nombre o RUT del cliente..." HBox.hgrow="ALWAYS" />
+                  <Label styleClass="etiqueta" text="Tipo:" />
+                  <ComboBox fx:id="cmbFiltroTipo" prefWidth="200.0" />
+               </children>
+            </HBox>
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+                  <TableColumn fx:id="colTipo" prefWidth="180.0" text="Tipo de servicio" />
+                  <TableColumn fx:id="colPatente" prefWidth="100.0" text="Patente" />
+                  <TableColumn fx:id="colCliente" prefWidth="230.0" text="Cliente" />
+                  <TableColumn fx:id="colEstado" prefWidth="150.0" text="Estado" />
+                  <TableColumn fx:id="colCosto" prefWidth="150.0" text="Costo estimado" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button onAction="#nuevaOrden" styleClass="boton-primario" text="Nueva orden" />
+                  <Button onAction="#editarOrden" styleClass="boton-secundario" text="Editar" />
+                  <Button onAction="#avanzarEstado" styleClass="boton-secundario" text="Avanzar estado" />
+                  <Button onAction="#eliminarOrden" styleClass="boton-peligro" text="Eliminar" />
+                  <Button onAction="#cargarDatos" styleClass="boton-secundario" text="Recargar" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="leyenda, leyenda-ingresada" text="Ingresada" />
+                  <Label styleClass="leyenda, leyenda-en-reparacion" text="En reparación" />
+                  <Label styleClass="leyenda, leyenda-lista" text="Lista" />
+                  <Label styleClass="leyenda, leyenda-entregada" text="Entregada" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="30.0" styleClass="barra-indicadores">
+         <children>
+            <Label fx:id="lblCantidad" styleClass="indicador" text="Órdenes registradas: 0" />
+            <Label fx:id="lblTotal" styleClass="indicador" text="Valor total estimado: $0" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblMensaje" styleClass="mensaje-estado" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

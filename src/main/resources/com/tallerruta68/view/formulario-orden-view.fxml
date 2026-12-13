@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="680.0" spacing="12.0" styleClass="formulario" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tallerruta68.controller.FormularioOrdenController">
+   <children>
+      <HBox alignment="CENTER_LEFT" styleClass="encabezado-form">
+         <children>
+            <Label fx:id="lblTitulo" styleClass="titulo-form" text="Nueva orden de servicio" />
+         </children>
+      </HBox>
+      <Region prefHeight="6.0" styleClass="franja-peligro" />
+
+      <GridPane hgap="14.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="190.0" />
+            <ColumnConstraints minWidth="110.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="190.0" />
+         </columnConstraints>
+         <children>
+            <Label text="Tipo de servicio" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Elige un tipo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Código" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="txtCodigo" promptText="OT-0001" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <Label text="Cliente" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Elige un cliente" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+            <Button maxWidth="Infinity" onAction="#nuevoCliente" styleClass="boton-secundario" text="+ Nuevo cliente" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <Label text="Patente" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtPatente" promptText="ABCD12 o AB1234" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Marca" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="txtMarca" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+            <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Año del vehículo" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <TextField fx:id="txtAnio" promptText="2018" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+            <Label text="Kilometraje" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="txtKilometraje" promptText="45000" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Fecha de ingreso" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+            <DatePicker fx:id="dpFecha" editable="false" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+
+            <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+         </children>
+      </GridPane>
+
+      <Label styleClass="subtitulo-form" text="Datos propios del tipo de servicio (se habilita solo el que elijas)" />
+
+      <GridPane fx:id="gpMantencion" hgap="14.0" styleClass="panel-tipo" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+         </columnConstraints>
+         <children>
+            <Label styleClass="nombre-tipo" text="Mantención preventiva" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="0" />
+            <Label text="Tipo de aceite" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbAceite" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Cantidad de filtros (1-4)" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="txtFiltros" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+         </padding>
+      </GridPane>
+
+      <GridPane fx:id="gpReparacion" hgap="14.0" styleClass="panel-tipo" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+         </columnConstraints>
+         <children>
+            <Label styleClass="nombre-tipo" text="Reparación mecánica" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="0" />
+            <Label text="Horas de trabajo (1-40)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtHoras" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Sistema afectado" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbSistema" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+         </padding>
+      </GridPane>
+
+      <GridPane fx:id="gpRevision" hgap="14.0" styleClass="panel-tipo" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+            <ColumnConstraints minWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+         </columnConstraints>
+         <children>
+            <Label styleClass="nombre-tipo" text="Revisión eléctrica" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="0" />
+            <Label text="Puntos de revisión (1-20)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtPuntos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Nivel de complejidad" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbNivel" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+         </padding>
+      </GridPane>
+
+      <Label fx:id="lblError" maxWidth="Infinity" styleClass="mensaje-error" wrapText="true" />
+
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <children>
+            <Button cancelButton="true" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" />
+            <Button defaultButton="true" onAction="#guardar" styleClass="boton-primario" text="Guardar" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="16.0" left="20.0" right="20.0" top="0.0" />
+   </padding>
+</VBox>
