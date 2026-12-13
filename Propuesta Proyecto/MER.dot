@@ -1,0 +1,54 @@
+digraph MER {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.4, nodesep=0.6, ranksep=1.0, bgcolor="white", label="Modelo Entidad-Relación normalizado (3FN) - Taller Mecánico Ruta 68", labelloc=t, fontsize=18];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#37474f", arrowhead=none, arrowtail=none, dir=both];
+
+  cliente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#26282c"><font color="white"><b>cliente</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left"><b>UQ</b> rut</td></tr>
+    <tr><td align="left">nombre</td></tr>
+    <tr><td align="left">telefono (9 dígitos)</td></tr></table>>];
+
+  vehiculo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#26282c"><font color="white"><b>vehiculo</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id</td></tr>
+    <tr><td align="left"><b>UQ</b> patente</td></tr>
+    <tr><td align="left">marca</td></tr>
+    <tr><td align="left">modelo</td></tr>
+    <tr><td align="left">anio (&gt;= 1980)</td></tr>
+    <tr><td align="left"><b>FK</b> id_cliente</td></tr></table>>];
+
+  orden [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#f28c1b"><font color="white"><b>orden_servicio</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> codigo (OT-0000)</td></tr>
+    <tr><td align="left">tipo (MANTENCION | REPARACION | REVISION)</td></tr>
+    <tr><td align="left"><b>FK</b> id_vehiculo</td></tr>
+    <tr><td align="left">kilometraje (0 - 999.999)</td></tr>
+    <tr><td align="left">fecha_ingreso</td></tr>
+    <tr><td align="left">estado (INGRESADA | EN_REPARACION | LISTA | ENTREGADA)</td></tr></table>>];
+
+  mant [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#546e7a"><font color="white"><b>mantencion_preventiva</b></font></td></tr>
+    <tr><td align="left"><b>PK/FK</b> codigo</td></tr>
+    <tr><td align="left">tipo_aceite</td></tr>
+    <tr><td align="left">cantidad_filtros (1 - 4)</td></tr></table>>];
+
+  rep [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#546e7a"><font color="white"><b>reparacion_mecanica</b></font></td></tr>
+    <tr><td align="left"><b>PK/FK</b> codigo</td></tr>
+    <tr><td align="left">horas_trabajo (1 - 40)</td></tr>
+    <tr><td align="left">sistema_afectado</td></tr></table>>];
+
+  rev [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#546e7a"><font color="white"><b>revision_electrica</b></font></td></tr>
+    <tr><td align="left"><b>PK/FK</b> codigo</td></tr>
+    <tr><td align="left">puntos_revision (1 - 20)</td></tr>
+    <tr><td align="left">nivel_complejidad</td></tr></table>>];
+
+  cliente -> vehiculo [label="  posee  ", arrowtail=none, arrowhead=crow, headlabel="N", taillabel="1", labeldistance=2.2];
+  vehiculo -> orden   [label="  ingresa con  ", arrowhead=crow, headlabel="N", taillabel="1", labeldistance=2.2];
+  orden -> mant       [label=" es una ", arrowhead=none, headlabel="0..1", taillabel="1", labeldistance=2.2];
+  orden -> rep        [label=" es una ", arrowhead=none, headlabel="0..1", taillabel="1", labeldistance=2.2];
+  orden -> rev        [label=" es una ", arrowhead=none, headlabel="0..1", taillabel="1", labeldistance=2.2];
+}
